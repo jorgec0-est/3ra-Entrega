@@ -5,6 +5,7 @@ public class Main {
     static Scanner leer = new Scanner(System.in);
     
     static ArrayList<Usuario> user = new ArrayList<>();
+    static ArrayList<Libro> libros = new ArrayList<>();
     public static void main(String[] args){
         System.out.println("Bienvenido!");
         menu();
@@ -76,7 +77,7 @@ public class Main {
         leer.nextLine();
 
         switch (opc){
-            case 1 -> System.out.println("-- Gestión de libros --");
+            case 1 -> gestionLibro();
 
             case 2 -> {
                 System.out.println("-- Gestión de usuarios");
@@ -122,7 +123,38 @@ public class Main {
             }
         } while (true);
     }
+    public static void gestionLibro(){
+        do {
+            System.out.println("Gestión de libros");
+            System.out.println("1. Agregar libro");
+            System.out.println("2. Salir");
+            System.out.print("> ");
 
+            if (leer.hasNextInt()){
+                int opc = leer.nextInt();
+                leer.nextLine();
+                switch (opc){
+                    case 1 -> {
+                        System.out.println("Agregar libro");
+                        System.out.print("Nombre del libro: ");
+                        String nuevoNombre = leer.nextLine();
+                        System.out.print("Autor del libro: ");
+                        String nuevoAutor = leer.nextLine();
+                        libros.add(new Libro(nuevoNombre, nuevoAutor, "Disponible"));
+                        System.out.println("Libro agregado");
+                    }
+                    case 2 -> {
+                        System.out.println("Salida de gestión de libros");
+                        return;
+                    }
+                    default -> System.out.println("Opción inválida");
+                }
+            } else {
+                System.out.println("Debe ingresar un número.");
+                leer.nextLine();
+            }
+        } while (true);
+    }
     public static void iniciarSesionAlum(){
 
 
