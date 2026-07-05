@@ -1,8 +1,11 @@
+import java.util.Scanner;
+
 public class FuncionalidadesAdmin {
 
     // GESTION DE LIBRO
     public static void gestionLibro(){
         do {
+            Scanner leer = new Scanner(System.in);
             System.out.println("Gestión de libros");
             System.out.println("1. Agregar libro");
             System.out.println("2. Ver libros");
@@ -10,20 +13,20 @@ public class FuncionalidadesAdmin {
             System.out.println("4. Salir");
             System.out.print("> ");
 
-            if (Main.leer.hasNextInt()){
-                int opc = Main.leer.nextInt();
-                Main.leer.nextLine();
+            if (leer.hasNextInt()){
+                int opc = leer.nextInt();
+                leer.nextLine();
                 switch (opc){
                     case 1 -> {
                         System.out.println("Agregar libro");
                         System.out.print("Nombre del libro: ");
-                        String nuevoNombre = Main.leer.nextLine();
+                        String nuevoNombre = leer.nextLine();
                         System.out.print("Autor del libro: ");
-                        String nuevoAutor = Main.leer.nextLine();
+                        String nuevoAutor = leer.nextLine();
                         System.out.print("Cantidad de libros: ");
-                        int cant = Main.leer.nextInt();
+                        int cant = leer.nextInt();
                         System.out.print("Ingrese precio: ");
-                        double precio = Main.leer.nextDouble();
+                        double precio = leer.nextDouble();
                         Main.libros.add(new Libro(nuevoNombre, nuevoAutor, "Disponible", cant, precio));
                         System.out.println("Libro agregado");
                         double c = precio * cant;
@@ -39,7 +42,7 @@ public class FuncionalidadesAdmin {
                 }
             } else {
                 System.out.println("Debe ingresar un número.");
-                Main.leer.nextLine();
+                leer.nextLine();
             }
         } while (true);
     }
@@ -66,6 +69,7 @@ public class FuncionalidadesAdmin {
 
     // ELIMINAR LIBROS
     public static void eliminarLibro(){
+        Scanner leer = new Scanner(System.in);
         if (Main.libros.isEmpty()) {
             System.out.println("No hay libros registrados.");
             return;
@@ -78,9 +82,9 @@ public class FuncionalidadesAdmin {
         }
 
         System.out.print("Seleccione el número del libro a eliminar: ");
-        if (Main.leer.hasNextInt()) {
-            int opc = Main.leer.nextInt();
-            Main.leer.nextLine();
+        if (leer.hasNextInt()) {
+            int opc = leer.nextInt();
+            leer.nextLine();
 
             if (opc >= 0 && opc < Main.libros.size()) {
                 Libro l = Main.libros.get(opc);
@@ -91,7 +95,7 @@ public class FuncionalidadesAdmin {
                 }
 
                 System.out.print("¿Está seguro? (si/no): ");
-                String confirmar = Main.leer.nextLine();
+                String confirmar = leer.nextLine();
 
                 if (confirmar.equalsIgnoreCase("si")) {
                     Main.libros.remove(opc);
@@ -104,7 +108,7 @@ public class FuncionalidadesAdmin {
             }
         } else {
             System.out.println("Debe ingresar un número.");
-            Main.leer.nextLine();
+            leer.nextLine();
         }
     }
 
