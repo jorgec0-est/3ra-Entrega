@@ -14,7 +14,7 @@ public class Main {
     //Iniciar menú
     public static void menu(){
         do {
-            System.out.println("-- Ingrese opción --");
+            System.out.println("elija su opcion: ");
             System.out.println("1. Usuario normal");
             System.out.println("2. Usuario admin");
             System.out.println("3. Salir");
@@ -79,14 +79,17 @@ public class Main {
         switch (opc){
             case 1 -> gestionLibro();
 
-            case 2 -> {
-                System.out.println("-- Gestión de usuarios");
+            case 2 -> gestionUsuario();
 
-            }
 
             case 3 -> System.out.println("-- Gestión de prestamo y devoluciones --");
 
-            case 4 -> System.out.println("-- Salir --");
+            case 4 -> {
+                System.out.println("Cerrando sesion");
+                menu();
+                return;
+            }
+
             default -> System.out.println("Opción inválida");
         }
     }
