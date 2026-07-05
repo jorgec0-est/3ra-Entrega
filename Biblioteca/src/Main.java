@@ -3,7 +3,7 @@ import java.util.Scanner;
 
 public class Main {
     static Scanner leer = new Scanner(System.in);
-    
+
     static ArrayList<Usuario> user = new ArrayList<>();
     static ArrayList<Libro> libros = new ArrayList<>();
     public static void main(String[] args){
@@ -44,12 +44,16 @@ public class Main {
         }while (true);
     }
 
+    //FUNCIONALIDADES
+    // INICIAR SESION CON ADMIN
+
     public static void inicioSesionAdmin() {
         int intentos = 3;
         while (intentos > 0) {
             System.out.println("Ingrese nombre del usuario");
             String userAdmin = leer.nextLine();
             System.out.println("Ingrese su contrasena");
+
             String passAdmin = leer.nextLine();
 
             if (userAdmin.equals("admin") && passAdmin.equals("1234")) {
@@ -66,34 +70,43 @@ public class Main {
         menu();
     }
 
+    // MENU DEL ADMIN
+
     public static void menuAdmin(){
-        System.out.println("seleccione lo que desee realizar");
-        System.out.println("1. Gestionar libro");
-        System.out.println("2. Gestionar usuario");
-        System.out.println("3. Gestionar préstamos y devoluciones");
-        System.out.println("4. Salir");
-        System.out.print("> ");
-        int opc = leer.nextInt();
-        leer.nextLine();
+        do {
+            System.out.println("seleccione lo que desee realizar");
+            System.out.println("1. Gestionar libro");
+            System.out.println("2. Gestionar usuario");
+            System.out.println("3. Gestionar préstamos y devoluciones");
+            System.out.println("4. Salir");
+            System.out.print("> ");
 
-        switch (opc){
-            case 1 -> gestionLibro();
+            if (leer.hasNextInt()){
+                int opc = leer.nextInt();
+                leer.nextLine();
+                switch (opc){
+                    case 1 -> FuncionalidadesAdmin.gestionLibro();
 
-            case 2 -> gestionUsuario();
+                    case 2 -> gestionUsuario();
 
+                    case 3 -> System.out.println("-- Gestión de prestamo y devoluciones --");
 
-            case 3 -> System.out.println("-- Gestión de prestamo y devoluciones --");
+                    case 4 -> {
+                        System.out.println("Cerrando sesion");
+                        menu();
+                        return;
+                    }
 
-            case 4 -> {
-                System.out.println("Cerrando sesion");
-                menu();
-                return;
+                    default -> System.out.println("Opción inválida");
+                }
+            } else {
+                System.out.println("Opción inválida");
+                leer.nextLine();
             }
-
-            default -> System.out.println("Opción inválida");
-        }
+        } while (true);
     }
 
+    // GESTION DE USUARIO
     public static void gestionUsuario(){
         do {
             System.out.println("-- Gestión de usuarios --");
@@ -115,7 +128,7 @@ public class Main {
 
                         System.out.println("Ingrese su contraseña");
                         String pass = leer.nextLine();
-                        
+
                         String cometario = " ";
                         int sancion = 0;
                         String libro = " ";
@@ -126,40 +139,7 @@ public class Main {
             }
         } while (true);
     }
-    public static void gestionLibro(){
-        do {
-            System.out.println("Gestión de libros");
-            System.out.println("1. Agregar libro");
-            System.out.println("2. Salir");
-            System.out.print("> ");
 
-            if (leer.hasNextInt()){
-                int opc = leer.nextInt();
-                leer.nextLine();
-                switch (opc){
-                    case 1 -> {
-                        System.out.println("Agregar libro");
-                        System.out.print("Nombre del libro: ");
-                        String nuevoNombre = leer.nextLine();
-                        System.out.print("Autor del libro: ");
-                        String nuevoAutor = leer.nextLine();
-                        libros.add(new Libro(nuevoNombre, nuevoAutor, "Disponible"));
-                        System.out.println("Libro agregado");
-                    }
-                    case 2 -> {
-                        System.out.println("Salida de gestión de libros");
-                        return;
-                    }
-                    default -> System.out.println("Opción inválida");
-                }
-            } else {
-                System.out.println("Debe ingresar un número.");
-                leer.nextLine();
-            }
-        } while (true);
-    }
-    public static void iniciarSesionAlum(){
+    // Agregar metodo de editar libro? GESTION DE LIBRO
 
-
-    }
 }
