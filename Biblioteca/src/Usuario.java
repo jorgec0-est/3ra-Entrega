@@ -1,25 +1,25 @@
 public class Usuario {
-    private String nombre;
+    private String nombreUser;
     private String password;
-    private String comentario;
+    private String comentarioUser;
     private int sancion;
     private String libroPrestado;
 
     public Usuario(String nombre, String password, String comentario, int sancion, String libroPrestado){
-        this.nombre = nombre;
+        this.nombreUser = nombre;
         this.password = password;
-        this.comentario = comentario;
+        this.comentarioUser = comentario;
         this.sancion = sancion;
         this.libroPrestado = libroPrestado;
     }
     public String getNombre(){
-        return nombre;
+        return nombreUser;
     }
     public String getPassword(){
         return password;
     }
-    public String getComentario(){
-        return comentario;
+    public String getComentarioUser(){
+        return comentarioUser;
     }
     public int getSancion(){
         return sancion;
@@ -30,15 +30,15 @@ public class Usuario {
     }
 
     public void setNombre(String nombre){
-        this.nombre = nombre;
+        this.nombreUser = nombre;
     }
 
     public void setPassword(String password){
         this.password = password;
     }
 
-    public void setComentario(String comentario){
-        this.comentario = comentario;
+    public void setComentarioUser(String comentarioUser){
+        this.comentarioUser = comentarioUser;
     }
 
     public void setSancion( int sancion){
