@@ -23,7 +23,7 @@ public class Main {
                 int opc = leer.nextInt();
                 leer.nextLine();
                 switch (opc) {
-                    case 1 -> System.out.println("Opción usuario normal");
+                    case 1 -> FuncionalidadesUser.iniciarSesionAlum(leer, libros, user);
 
                     case 2 -> {
                         System.out.println("Opción usuario admin");
