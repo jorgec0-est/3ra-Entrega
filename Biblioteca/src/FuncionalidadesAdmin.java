@@ -298,8 +298,7 @@ public class FuncionalidadesAdmin {
         System.out.println("asigne una contraseña para el alumno");
         String nuevaPass = leer.nextLine();
 
-        user.add(new Usuario(nuevoUser, nuevaPass, " ", 0, " "));
-
+        user.add(new Usuario(nuevoUser, nuevaPass, " ", 0, "Ninguno"));
         System.out.println("la cuenta ha sido creada con existo");
     }
 
