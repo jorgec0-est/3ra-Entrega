@@ -94,7 +94,6 @@ public class FuncionalidadesUser {
 
                                 System.out.println("Estado: " + l.getEstado());
 
-                                System.out.println("----------------------");
                             }
                         }
                     }
@@ -145,7 +144,7 @@ public class FuncionalidadesUser {
                     System.out.println("Comentario: " + l.getComentario());
                 }
 
-                System.out.println("-------------------------");
+                System.out.println(" ");
 
                 encontrado = true;
             }
@@ -173,7 +172,7 @@ public class FuncionalidadesUser {
             return;
         }
 
-        System.out.println("== LIBROS DISPONIBLES ==");
+        System.out.println("LIBROS DISPONIBLES ");
 
         boolean disponible = false;
 
@@ -220,10 +219,9 @@ public class FuncionalidadesUser {
                     // Guarda el nombre del libro en el usuario
                     usuarioActual.setLibroPrestado(l.getNombre());
 
-                    System.out.println("--------------------------------");
+                    System.out.println(" ");
                     System.out.println("Prestamo realizado correctamente");
                     System.out.println("Libro: " + l.getNombre());
-                    System.out.println("--------------------------------");
 
                 } else {
 
@@ -254,7 +252,7 @@ public class FuncionalidadesUser {
             return;
         }
 
-        System.out.println("= DEVOLVER LIBRO =");
+        System.out.println("DEVOLVER LIBRO");
         System.out.println("libro prestado: " + usuarioActual.getLibroPrestado());
 
         System.out.print("¿Desea devolver este libro? (s/n): ");
@@ -270,6 +268,7 @@ public class FuncionalidadesUser {
                 if (l.getNombre().equals(usuarioActual.getLibroPrestado())) {
 
                     // Cambia el estado del libro a disponible
+                    l.setCantidad(l.getCantidad()+1);
                     l.setEstado("Disponible");
 
                     break;
@@ -280,9 +279,8 @@ public class FuncionalidadesUser {
             // El usuario queda sin libros prestados
             usuarioActual.setLibroPrestado("Ninguno");
 
-            System.out.println("---------------------------");
+            System.out.println(" ");
             System.out.println("Libro devuelto correctamente");
-            System.out.println("---------------------------");
 
         } else {
 
@@ -307,7 +305,7 @@ public class FuncionalidadesUser {
     }
 
     public static void verMisPrestamos(Usuario usuarioActual){
-        if (usuarioActual.getLibroPrestado().equals(" ")) {
+        if (usuarioActual.getLibroPrestado().equals("Ninguno")) {
 
             System.out.println("no tienes libros prestados");
 

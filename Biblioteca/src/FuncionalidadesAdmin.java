@@ -231,7 +231,6 @@ public class FuncionalidadesAdmin {
                     }
 // Ver usuario
                     case 4 -> {
-                        System.out.println("-----------------------------------------");
                         System.out.println("Cantidad de alumnos: " + user.size());
                         System.out.println("Lista de usuarios:");
                         // for normal
