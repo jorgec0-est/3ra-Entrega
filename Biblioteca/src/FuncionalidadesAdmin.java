@@ -134,9 +134,7 @@ public class FuncionalidadesAdmin {
                         System.out.println(i + ".- " + user.get(i).getNombre());
                     }
                     System.out.println("-- Seleccione usuario --");
-
                     int sel = leerEntero(leer);
-
                     if (sel >= 0 && sel < user.size()) {
                         Usuario u = user.get(sel);
 

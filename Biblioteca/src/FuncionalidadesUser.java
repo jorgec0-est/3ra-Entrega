@@ -295,10 +295,8 @@ public class FuncionalidadesUser {
             leer.nextLine();
             System.out.print("> ");
         }
-
         int numero = leer.nextInt();
         leer.nextLine();
-
         return numero;
     }
 }

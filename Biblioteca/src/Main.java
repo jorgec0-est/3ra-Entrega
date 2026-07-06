@@ -80,7 +80,9 @@ public class Main {
             System.out.println("3. Gestionar préstamos y devoluciones");
             System.out.println("4. Salir");
             System.out.print("> ");
-            int opc = leer.nextInt();
+
+
+            int opc = leerEntero(leer);
             leer.nextLine();
 
             switch (opc){
@@ -95,11 +97,16 @@ public class Main {
                 default -> System.out.println("Opción inválida");
             }
         }
-
     }
-
-
-
     // Agregar metodo de editar libro? GESTION DE LIBRO
-
+    public static int leerEntero(Scanner leer) {
+        while (!leer.hasNextInt()) {
+            System.out.println("Debe ingresar un número.");
+            leer.nextLine();
+            System.out.print("> ");
+        }
+        int numero = leer.nextInt();
+        leer.nextLine();
+        return numero;
+    }
 }
