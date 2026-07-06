@@ -4,18 +4,10 @@ import java.util.Scanner;
 public class FuncionalidadesUser {
 
     public static void iniciarSesionAlum(Scanner leer, ArrayList<Libro> libros, ArrayList<Usuario> user) {
-        int eleccion = 0;
         System.out.println("¿que desea hacer?");
         System.out.println("1. iniciar sesion");
         System.out.println("2. Salir");
-        if (leer.hasNextInt()) {
-            eleccion = leer.nextInt();
-            leer.nextLine();
-        } else {
-            System.out.println("Debe ingresar un número.");
-            leer.nextLine();
-            eleccion = 0;
-        }
+        int eleccion = leerEntero(leer);
 
         if (eleccion == 1) {
             int intentos = 3;
@@ -70,47 +62,40 @@ public class FuncionalidadesUser {
             System.out.println("7. Cerrar sesion");
             System.out.print("> ");
 
-            if (leer.hasNextInt()) {
+            int opc = leerEntero(leer);
 
-                int opc = leer.nextInt();
-                leer.nextLine();
+            switch (opc) {
 
-                switch (opc) {
+                case 1 -> {
 
-                    case 1 -> {
+                    System.out.println("\nLIBROS DISPONIBLES");
 
-                        System.out.println("\nLIBROS DISPONIBLES");
+                    if (libros.isEmpty()) {
+                        System.out.println("No hay libros registrados.");
+                    } else {
+                        for (int i = 0; i < libros.size(); i++) {
 
-                        if (libros.isEmpty()) {
-                            System.out.println("No hay libros registrados.");
-                        } else {
-                            for (int i = 0; i < libros.size(); i++) {
+                            Libro l = libros.get(i);
 
-                                Libro l = libros.get(i);
+                            System.out.println((i + 1) + ". " + l.getNombre());
 
-                                System.out.println((i + 1) + ". " + l.getNombre());
+                            System.out.println("Autor: " + l.getAutor());
 
-                                System.out.println("Autor: " + l.getAutor());
+                            System.out.println("Estado: " + l.getEstado());
 
-                                System.out.println("Estado: " + l.getEstado());
-
-                            }
                         }
                     }
-                    case 2 -> buscarLibro(leer, libros);
-                    case 3 -> pedirLibro(leer, libros, usuarioActual);
-                    case 4 -> devolverLibro(leer, libros, usuarioActual);
-                    case 5 -> verMisPrestamos(usuarioActual);
-                    case 6 -> verMiInformacion(usuarioActual);
-                    case 7 -> {
-                        System.out.println("Cerrando sesion...");
-                        return;
-                    }
-                    default -> System.out.println("Opción invalida.");
                 }
-            } else {
-                System.out.println("Debe ingresar un numero.");
-                leer.nextLine();
+                case 2 -> buscarLibro(leer, libros);
+                case 3 -> pedirLibro(leer, libros, usuarioActual);
+                case 4 -> devolverLibro(leer, libros, usuarioActual);
+                case 5 -> verMisPrestamos(usuarioActual);
+                case 6 -> verMiInformacion(usuarioActual);
+                case 7 -> {
+                    System.out.println("Cerrando sesion...");
+                    return;
+                }
+                default -> System.out.println("Opción invalida.");
             }
         } while (true);
     }
@@ -199,46 +184,36 @@ public class FuncionalidadesUser {
 
         System.out.print("Seleccione el número del libro: ");
 
-        if (leer.hasNextInt()) {
+        int opc = leerEntero(leer);
 
-            int opc = leer.nextInt();
-            leer.nextLine();
+        // Verifica que el numero exista
+        if (opc >= 0 && opc < libros.size()) {
 
-            // Verifica que el numero exista
-            if (opc >= 0 && opc < libros.size()) {
+            Libro l = libros.get(opc);
 
-                Libro l = libros.get(opc);
+            // Comprueba nuevamente que el libro siga disponible
+            if (l.getEstado().equalsIgnoreCase("Disponible")) {
 
-                // Comprueba nuevamente que el libro siga disponible
-                if (l.getEstado().equalsIgnoreCase("Disponible")) {
+                // Cambia el estado del libro
+                l.setEstado("Prestado");
+                l.incrementarVecesPrestado();
 
-                    // Cambia el estado del libro
-                    l.setEstado("Prestado");
-                    l.incrementarVecesPrestado();
+                // Guarda el nombre del libro en el usuario
+                usuarioActual.setLibroPrestado(l.getNombre());
 
-                    // Guarda el nombre del libro en el usuario
-                    usuarioActual.setLibroPrestado(l.getNombre());
-
-                    System.out.println(" ");
-                    System.out.println("Prestamo realizado correctamente");
-                    System.out.println("Libro: " + l.getNombre());
-
-                } else {
-
-                    System.out.println("Ese libro ya fue prestado");
-
-                }
+                System.out.println(" ");
+                System.out.println("Prestamo realizado correctamente");
+                System.out.println("Libro: " + l.getNombre());
 
             } else {
 
-                System.out.println("Libro inexistente");
+                System.out.println("Ese libro ya fue prestado");
 
             }
 
         } else {
 
-            System.out.println("Debe ingresar un numero");
-            leer.nextLine();
+            System.out.println("Libro inexistente");
 
         }
 
@@ -312,5 +287,18 @@ public class FuncionalidadesUser {
         } else {
             System.out.println("Libro prestado: "+usuarioActual.getLibroPrestado());
         }
+    }
+
+    public static int leerEntero(Scanner leer) {
+        while (!leer.hasNextInt()) {
+            System.out.println("Debe ingresar un número.");
+            leer.nextLine();
+            System.out.print("> ");
+        }
+
+        int numero = leer.nextInt();
+        leer.nextLine();
+
+        return numero;
     }
 }
