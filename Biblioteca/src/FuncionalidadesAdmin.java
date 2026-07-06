@@ -148,7 +148,9 @@ public class FuncionalidadesAdmin {
 
                         if (user.isEmpty()) {
                             System.out.println("No hay usuarios registrados.");
-                            return;
+
+                        }else{
+
                         }
 
                         for (int i = 0; i < user.size(); i++) {
@@ -205,7 +207,9 @@ public class FuncionalidadesAdmin {
 
                         if (user.isEmpty()) {
                             System.out.println("No hay usuarios registrados.");
-                            return;
+
+                        }else{
+
                         }
 
                         for (int i = 0; i < user.size(); i++) {
@@ -334,7 +338,9 @@ public class FuncionalidadesAdmin {
                         // Hay libros?
                         if (libros.isEmpty()) {
                             System.out.println("No hay libros para prestar.");
-                            return;
+
+                        }else{
+
                         }
                         // Mostrar libros
                         for (int i = 0; i < libros.size(); i++) {
@@ -352,34 +358,34 @@ public class FuncionalidadesAdmin {
                                 // verifica si el libro ya esta prestado
                                 if (l.getEstado().equals("Prestado")) {
                                     System.out.println("Este libro no esta disponible por el momento");
-                                    return;
-                                }
-                                // Mostrar usuarios
-                                for (int i = 0; i < user.size(); i++) {
-                                    System.out.println(i + ".- " + user.get(i).getNombre());
-                                }
-                                System.out.println("Ingrese el usuario que recibirá el libro");
-                                System.out.print("> ");
-                                if (leer.hasNextInt()) {
-                                    int m = leer.nextInt();
-                                    leer.nextLine();
-                                    // Validar usuario
-                                    if (m >= 0 && m < user.size()) {
-                                        Usuario u = user.get(m);
-                                        if (!u.getLibroPrestado().equals("Ninguno")) {
-                                            System.out.println("Este usuario ya tiene un libro prestado.");
+                                } else {
+                                    // Mostrar usuarios
+                                    for (int i = 0; i < user.size(); i++) {
+                                        System.out.println(i + ".- " + user.get(i).getNombre());
+                                    }
+                                    System.out.println("Ingrese el usuario que recibirá el libro");
+                                    System.out.print("> ");
+                                    if (leer.hasNextInt()) {
+                                        int m = leer.nextInt();
+                                        leer.nextLine();
+                                        // Validar usuario
+                                        if (m >= 0 && m < user.size()) {
+                                            Usuario u = user.get(m);
+                                            if (!u.getLibroPrestado().equals("Ninguno")) {
+                                                System.out.println("Este usuario ya tiene un libro prestado.");
+                                            } else {
+                                                u.setLibroPrestado(l.getNombre());
+                                                l.setEstado("Prestado");
+                                                l.incrementarVecesPrestado();
+                                                System.out.println("Préstamo registrado correctamente.");
+                                            }
                                         } else {
-                                            u.setLibroPrestado(l.getNombre());
-                                            l.setEstado("Prestado");
-                                            l.incrementarVecesPrestado();
-                                            System.out.println("Préstamo registrado correctamente.");
+                                            System.out.println("Usuario inexistente.");
                                         }
                                     } else {
-                                        System.out.println("Usuario inexistente.");
+                                        System.out.println("Debe ingresar un número.");
+                                        leer.nextLine();
                                     }
-                                } else {
-                                    System.out.println("Debe ingresar un número.");
-                                    leer.nextLine();
                                 }
                             } else {
                                 System.out.println("Libro inexistente.");
