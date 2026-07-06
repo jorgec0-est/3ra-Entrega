@@ -23,7 +23,7 @@ public class Main {
                 int opc = leer.nextInt();
                 leer.nextLine();
                 switch (opc) {
-                    case 1 -> System.out.println("Opción usuario normal");
+                    case 1 -> FuncionalidadesUser.iniciarSesionAlum(leer, libros, user);
 
                     case 2 -> {
                         System.out.println("Opción usuario admin");
@@ -67,33 +67,35 @@ public class Main {
             }
         }
         System.out.println("Supero el limite de intentos. Regresando al menu...");
-        menu();
+        return;
     }
 
     // MENU DEL ADMIN
 
     public static void menuAdmin(){
-        System.out.println("seleccione lo que desee realizar");
-        System.out.println("1. Gestionar libro");
-        System.out.println("2. Gestionar usuario");
-        System.out.println("3. Gestionar préstamos y devoluciones");
-        System.out.println("4. Salir");
-        System.out.print("> ");
-        int opc = leer.nextInt();
-        leer.nextLine();
+        while (true){
+            System.out.println("seleccione lo que desee realizar");
+            System.out.println("1. Gestionar libro");
+            System.out.println("2. Gestionar usuario");
+            System.out.println("3. Gestionar préstamos y devoluciones");
+            System.out.println("4. Salir");
+            System.out.print("> ");
+            int opc = leer.nextInt();
+            leer.nextLine();
 
-        switch (opc){
-            case 1 -> FuncionalidadesAdmin.gestionLibro(leer, libros);
-            case 2 -> FuncionalidadesAdmin.gestionUsuario(leer, user);
-            case 3 -> System.out.println("-- Gestión de prestamo y devoluciones --");
-            case 4 -> {
-                System.out.println("Cerrando sesion");
-                menu();
-                return;
+            switch (opc){
+                case 1 -> FuncionalidadesAdmin.gestionLibro(leer, libros);
+                case 2 -> FuncionalidadesAdmin.gestionUsuario(leer, user);
+                case 3 -> FuncionalidadesAdmin.gestionarPrestYDev(leer,libros,user);
+                case 4 -> {
+                    System.out.println("Cerrando sesion");
+                    return;
+                }
+
+                default -> System.out.println("Opción inválida");
             }
-
-            default -> System.out.println("Opción inválida");
         }
+
     }
 
 
