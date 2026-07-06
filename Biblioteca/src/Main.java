@@ -21,7 +21,6 @@ public class Main {
             System.out.print("> ");
             if (leer.hasNextInt()) {
                 int opc = leer.nextInt();
-                leer.nextLine();
                 switch (opc) {
                     case 1 -> FuncionalidadesUser.iniciarSesionAlum(leer, libros, user);
 
@@ -51,6 +50,7 @@ public class Main {
         int intentos = 3;
         while (intentos > 0) {
             System.out.println("Ingrese nombre del usuario");
+            leer.nextLine();
             String userAdmin = leer.nextLine();
             System.out.println("Ingrese su contrasena");
 
@@ -83,7 +83,6 @@ public class Main {
 
 
             int opc = leerEntero(leer);
-            leer.nextLine();
 
             switch (opc){
                 case 1 -> FuncionalidadesAdmin.gestionLibro(leer, libros);

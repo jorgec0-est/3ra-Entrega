@@ -14,6 +14,7 @@ public class FuncionalidadesAdmin {
             System.out.print("> ");
 
             int opc = leerEntero(leer);
+
             switch (opc){
                 case 1 -> {
                     System.out.println("Agregar libro");
@@ -355,7 +356,5 @@ public class FuncionalidadesAdmin {
         leer.nextLine();
         return numero;
     }
-
-    // Agregar metodo de editar libro? GESTION DE LIBRO
 
 }
