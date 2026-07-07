@@ -21,6 +21,8 @@ public class Main {
             System.out.print("> ");
             if (leer.hasNextInt()) {
                 int opc = leer.nextInt();
+                leer.nextLine();
+
                 switch (opc) {
                     case 1 -> FuncionalidadesUser.iniciarSesionAlum(leer, libros, user);
 
@@ -50,10 +52,9 @@ public class Main {
         int intentos = 3;
         while (intentos > 0) {
             System.out.println("Ingrese nombre del usuario");
-            leer.nextLine();
+
             String userAdmin = leer.nextLine();
             System.out.println("Ingrese su contrasena");
-
             String passAdmin = leer.nextLine();
 
             if (userAdmin.equals("admin") && passAdmin.equals("1234")) {
@@ -67,7 +68,7 @@ public class Main {
             }
         }
         System.out.println("Supero el limite de intentos. Regresando al menu...");
-        return;
+        menu();
     }
 
     // MENU DEL ADMIN
